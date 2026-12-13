@@ -87,3 +87,54 @@
   restore();
   updateCounts();
 })();
+
+
+/* EZ-AUTOBODY — hamburger menu */
+
+(function () {
+  "use strict";
+
+  var openBtn = document.querySelector("[data-menu-open]");
+  var menu = document.getElementById("site-menu");
+  var scrim = document.querySelector(".menu-scrim");
+
+  if (!openBtn || !menu || !scrim) return;
+
+  function setOpen(open) {
+    var wasOpen = menu.classList.contains("is-open");
+
+    menu.classList.toggle("is-open", open);
+    scrim.classList.toggle("is-open", open);
+    document.body.classList.toggle("is-menu-open", open);
+    openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+    if (open && !wasOpen) {
+      var first = menu.querySelector("a");
+      if (first) first.focus();
+    } else if (!open && wasOpen) {
+      openBtn.focus();
+    }
+  }
+
+  openBtn.addEventListener("click", function () {
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  var closers = document.querySelectorAll("[data-menu-close]");
+  for (var i = 0; i < closers.length; i++) {
+    closers[i].addEventListener("click", function () {
+      setOpen(false);
+    });
+  }
+
+  var links = menu.querySelectorAll("a");
+  for (var j = 0; j < links.length; j++) {
+    links[j].addEventListener("click", function () {
+      setOpen(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" || event.key === "Esc") setOpen(false);
+  });
+})();
