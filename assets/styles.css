@@ -1980,3 +1980,147 @@ body {
     display: none;
   }
 }
+
+
+/* ---------- Required tools ---------- */
+
+.subnav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.subnav a {
+  padding: 8px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.subnav a:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.subnav a[aria-current="page"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.tool-summary {
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.tool-list {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 700px) {
+  .tool-list {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.tool-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 18px;
+}
+
+.tool-card.is-have {
+  border-color: #cfe8da;
+  background: #fbfdfc;
+}
+
+.tool-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tool-card-head h3 {
+  font-size: 18px;
+}
+
+.tag-must {
+  border: 1px solid #f0d3b8;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tag-nice {
+  border: 1px solid var(--line-strong);
+  background: #f4f2ee;
+  color: var(--muted);
+}
+
+.tool-does {
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.tool-facts {
+  margin: 0;
+}
+
+.tool-facts dt {
+  margin-top: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tool-facts dt:first-child {
+  margin-top: 0;
+}
+
+.tool-facts dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.have {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 650;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.have input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.tool-card.is-have .have {
+  border-style: solid;
+  border-color: #bfe3d2;
+  color: var(--green);
+}
