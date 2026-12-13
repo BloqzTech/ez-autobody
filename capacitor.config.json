@@ -1,0 +1,8 @@
+{
+  "appId": "com.ezautobody.app",
+  "appName": "EZ-AUTOBODY",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

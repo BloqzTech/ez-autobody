@@ -1,0 +1,19 @@
+{
+  "name": "ez-autobody",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EZ-AUTOBODY guides wrapped with Capacitor for the Android APK and the iOS cloud build.",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "add:android": "npx cap add android",
+    "add:ios": "npx cap add ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.0.0",
+    "@capacitor/core": "7.0.0",
+    "@capacitor/ios": "7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.0.0"
+  }
+}

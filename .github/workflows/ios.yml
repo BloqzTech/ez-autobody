@@ -1,0 +1,66 @@
+name: iOS app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CI: "true"
+
+jobs:
+  ios:
+    name: Build the iOS app in the cloud
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Turn off Capacitor telemetry
+        continue-on-error: true
+        run: npx cap telemetry off
+
+      - name: Install packages
+        run: npm install --no-audit --no-fund
+
+      - name: Copy the site into www
+        run: node scripts/prepare-www.mjs
+
+      - name: Add the iOS project
+        run: npx cap add ios
+
+      - name: Sync the site into the iOS project
+        run: npx cap sync ios
+
+      - name: Build for the iOS Simulator
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Zip the app
+        working-directory: ios/App/build/Build/Products/Debug-iphonesimulator
+        run: ditto -c -k --sequesterRsrc --keepParent App.app "$GITHUB_WORKSPACE/EZ-AUTOBODY-simulator.zip"
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v4
+        with:
+          name: ez-autobody-ios-simulator
+          path: EZ-AUTOBODY-simulator.zip
+          if-no-files-found: error
+          retention-days: 30
