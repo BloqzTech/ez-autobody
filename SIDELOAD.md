@@ -6,13 +6,13 @@ before you put an app in a store.
 
 ## Android: a side-load APK
 
-Runs by itself on every push to `main`.
+Runs by itself on every push to `main`. The first build took 2 minutes 19 seconds.
 
-1. Open this repo on GitHub, tap **Actions**, then **Android APK**.
-2. Open the newest run and wait for the green check.
+1. Open `github.com/BloqzTech/ez-autobody/actions` and sign in as `@BloqzTech`.
+2. Tap **Android APK**, then the newest run with the green check.
 3. At the bottom of the run page, download **ez-autobody-apk**.
 4. Unzip it. Inside is `app-debug.apk`.
-5. Send the APK to the Android phone or tablet. Mail, cloud drive, or a cable all work.
+5. Send the APK to the Android phone or tablet. Mail, a cloud drive, or a cable all work.
 6. On the Android device, allow installs from your file manager or browser:
    Settings > Apps > Special app access > Install unknown apps.
 7. Tap the APK, tap **Install**, then **Open**.
@@ -20,23 +20,18 @@ Runs by itself on every push to `main`.
 Play Protect may say the app is unrecognized. Choose **Install anyway**. This is a debug build:
 it is fine for your own device, and it is not made for the Play Store.
 
-## iOS: the cloud build
+## iOS: TestFlight
 
-The iOS workflow runs only when you start it: **Actions** > **iOS app** > **Run workflow**.
-A macOS runner needs about 10 to 20 minutes. You can start it from Safari on the phone.
+You have the Apple Developer Program, so the app can be signed and sent to TestFlight.
+Do the setup once, about 20 minutes: `APPLE-SETUP.md` has every step, from the bundle ID to
+the four GitHub secrets.
 
-It makes an **unsigned** app for the iOS Simulator. Apple only installs apps on an iPhone when
-Apple has signed them, so this build does not land on your iPhone by itself. Two ways to finish the job:
+After setup: **Actions** > **iOS TestFlight** > **Run workflow**. A macOS runner builds, signs,
+and uploads the app, then TestFlight installs it on the iPhone. Each build works for 90 days.
 
-1. **Apple ID, free, needs a Mac or a PC.** Build or download the app there, then sign it with
-   AltStore or Sideloadly using your Apple ID. The app works for 7 days, then you sign it again.
-2. **Apple Developer Program (99 dollars a year).** Create a certificate and a provisioning
-   profile, add them to this repo as secrets, and the cloud build can export a signed IPA.
-   TestFlight then installs it on your iPhone and keeps working for 90 days at a time.
+There is also **iOS app** (Actions > iOS app > Run workflow). It makes an unsigned app for the
+iOS Simulator only. You do not need it now.
 
-Want the signed IPA path? Ask in the chat and we add it once you have the account.
+## Until the first TestFlight build
 
-## Until then
-
-Open the live site in Safari and choose **Share > Add to Home Screen**. You get an icon that
-opens the guides like an app.
+Open the live site in Safari and choose **Share > Add to Home Screen**.
