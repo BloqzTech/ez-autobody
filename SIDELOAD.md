@@ -35,3 +35,11 @@ iOS Simulator only. You do not need it now.
 ## Until the first TestFlight build
 
 Open the live site in Safari and choose **Share > Add to Home Screen**.
+
+
+## App icon
+
+The Add to Home Screen icon is `icon.png` at the site root. Every page points at that name.
+Add it in Files with **+ > Photos**, then rename it to `icon.png`. A square PNG of 1024 by
+1024 looks best. Publish the site again after the file is in place: tap **Run** in the chat,
+or ask me and I publish it.
