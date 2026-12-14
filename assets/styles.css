@@ -2124,3 +2124,161 @@ body {
   border-color: #bfe3d2;
   color: var(--green);
 }
+
+
+/* ---------- Theme from the icon: fender orange and charcoal ---------- */
+
+:root {
+  --bg: #f7f3ec;
+  --bg-soft: #faf6ef;
+  --bg-tint: #f3eee6;
+  --surface: #ffffff;
+  --ink: #1b2125;
+  --muted: #616a72;
+  --line: #e7ded2;
+  --line-strong: #d5cab9;
+  --brand: #22282c;
+  --accent: #f26600;
+  --accent-dark: #c45400;
+  --accent-soft: #fff0e3;
+  --danger: #b3261e;
+  --danger-soft: #fdeeec;
+  --green: #14754e;
+  --on-brand: #fff8f0;
+}
+
+body {
+  background: var(--bg);
+}
+
+/* Header: hamburger on the left, the logo centered */
+
+.site-header {
+  background: var(--brand);
+  border-bottom: 3px solid var(--accent);
+}
+
+.site-header .wrap {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+}
+
+.site-header .wrap::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+}
+
+.brand {
+  justify-self: center;
+}
+
+.brand-mark {
+  background: var(--accent);
+  color: var(--on-brand);
+  border-radius: 9px;
+}
+
+/* Bars and panels in the new tones */
+
+.jump {
+  background: rgba(247, 243, 236, 0.94);
+}
+
+.tabbar {
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.menu {
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.menu-links a:hover,
+.checklist li:hover,
+.step:hover,
+.hit:hover,
+.clip-card .photo-slot:hover {
+  background: var(--bg-soft);
+}
+
+.spec,
+.empty,
+.reuse-line,
+.chooser-result,
+.photo-slot,
+.preflight {
+  background: var(--bg-soft);
+}
+
+.guide-head {
+  background: linear-gradient(180deg, #fffdfa, #fff);
+}
+
+.clip {
+  background: #fdfbf7;
+}
+
+.photo,
+.clip-photo {
+  background: var(--bg-tint);
+}
+
+.put-back {
+  border-left-color: var(--green);
+  background: #f0f8f4;
+}
+
+.banner {
+  border-color: #ecd3a6;
+  background: #fdf2dd;
+  color: #6b4a06;
+}
+
+.watch-out {
+  border-color: #f0c7c0;
+  background: var(--danger-soft);
+}
+
+.badge-verified,
+.tag-reuse {
+  border-color: #bfe3d2;
+  background: #e7f5ee;
+  color: var(--green);
+}
+
+.badge-draft,
+.tag-must,
+.tag-replace {
+  border-color: #f2ceac;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tag-nice {
+  border-color: var(--line-strong);
+  background: var(--bg-tint);
+  color: var(--muted);
+}
+
+.tool-card.is-have {
+  border-color: #bfe3d2;
+  background: #f6fbf8;
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.btn-primary:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.btn-reddit .btn-dot {
+  background: var(--accent);
+}
