@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="EZ-AUTOBODY">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="0.32" stop-color="#b6bdc8"/>
+      <stop offset="0.5" stop-color="#eef1f6"/>
+      <stop offset="0.68" stop-color="#8d95a1"/>
+      <stop offset="1" stop-color="#dfe4ec"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a45c4"/>
+      <stop offset="0.55" stop-color="#1f6bff"/>
+      <stop offset="1" stop-color="#6fb8ff"/>
+    </linearGradient>
+    <radialGradient id="paint" cx="0.5" cy="0.25" r="0.85">
+      <stop offset="0" stop-color="#2c323c"/>
+      <stop offset="1" stop-color="#06080b"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1f6bff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#1f6bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="#050608"/>
+
+  <ellipse cx="256" cy="300" rx="196" ry="124" fill="url(#glow)"/>
+
+  <circle cx="256" cy="232" r="168" fill="none" stroke="url(#chrome)" stroke-width="28"/>
+  <circle cx="256" cy="232" r="156" fill="none" stroke="url(#blue)" stroke-width="13" stroke-linecap="round" stroke-dasharray="420 560" transform="rotate(140 256 232)"/>
+
+  <path d="M108 346c8-48 32-94 70-116 24-14 52-16 78-16s54 2 78 16c38 22 62 68 70 116z"
+        fill="url(#paint)" stroke="#c7cedb" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M180 292c20-30 44-45 76-45 30 0 52 15 70 45z"
+        fill="#0a0d12" stroke="#9da7b7" stroke-width="7" stroke-linejoin="round"/>
+
+  <path d="M128 310l62 13" stroke="#5cc2ff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M384 310l-62 13" stroke="#5cc2ff" stroke-width="14" stroke-linecap="round"/>
+
+  <rect x="128" y="352" width="256" height="20" rx="10" fill="#0d1015" stroke="#aeb7c4" stroke-width="5"/>
+</svg>

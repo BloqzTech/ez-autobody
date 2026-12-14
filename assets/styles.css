@@ -2354,3 +2354,23 @@ body {
   border-color: var(--accent);
   color: var(--accent-dark);
 }
+
+
+/* ---------- Logo in the header ---------- */
+
+.site-header .wrap {
+  min-height: 68px;
+}
+
+.brand {
+  gap: 9px;
+  font-size: 15.5px;
+}
+
+.brand-logo {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(217, 223, 232, 0.4), 0 6px 16px -8px rgba(31, 107, 255, 0.85);
+}
